@@ -1,13 +1,4 @@
 # The Mining Quest
-
-Version **2.13** separates persistence responsibilities, bounds shutdown, fixes reconnect/reload lifecycle races, and improves tree and saved-definition caching. All four engineering areas were reassessed against current tests and measured server workflows. The 15,000 quest combinations, wording, saved work, and prior releases are retained. See the [2.13 engineering and verification report](docs/release-2.13.md); the [2.12 report](docs/release-2.12.md) remains available as historical evidence.
-
-## Build and install
-
-Build and check with Java 21 and Maven 3.9+: `mvn -o -B verify`. The shaded output is `target/the-mining-quest-2.13.jar`; the same prebuilt JAR is included at [releases/the-mining-quest-2.13.jar](releases/the-mining-quest-2.13.jar). Copy that JAR to a Paper, Spigot, or Purpur server's `plugins` directory and restart. Back up the existing data folder before the schema 5 upgrade. Keep all server edits and player data; see the 2.12 operational notes below. SQLite and Gson are bundled. Install Vault and a compatible economy provider to pay money quests and level bonuses. The plugin still loads without them and leaves money work ready without consuming deliveries.
-
-The Spigot 1.21.10 API is the compile target. Paper's documented runtime requirement is Java 21 through 1.21.11 and Java 25 for 26.1 onward. Minecraft 26.3 Paper and Purpur builds are experimental. A successful compile or server boot alone does not prove gameplay compatibility.
-
 ## Campaign data
 
 There are 75 editable files in `src/main/resources/quests/`, one per level. Each level has 30 slots: 10 mining, 10 shovel, and 10 tree jobs. The first 20 slots have seven variants and the remaining 10 have six: 200 variants per level and 15,000 overall. Each has a title, request, acceptance and completion dialogue, work, optional delivery, and reward. The first five jobs per category are Easy, followed by two Medium, two Hard, and one Very Hard. Work scores and price bands remain unchanged from 2.11. No premade location or NPC is required. The editable files are copied to the plugin data folder, and the single `quests.yml` file can override any of them. Startup and `/mq admin reload` validate all definitions; a failed reload retains the active catalog.
